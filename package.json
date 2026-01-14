@@ -1,0 +1,65 @@
+{
+  "name": "@ojson/server",
+  "version": "0.1.0",
+  "description": "Server application using @ojson/models",
+  "type": "module",
+  "main": "build/index.js",
+  "scripts": {
+    "prepare": "ts-patch install && husky install",
+    "prebuild": "rm -rf build",
+    "build": "tspc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node build/index.js",
+    "test": "npm run test:units && npm run test:types",
+    "test:units": "vitest --run",
+    "test:units:fast": "vitest --run",
+    "test:coverage": "vitest --run --coverage",
+    "test:coverage:fast": "vitest --run --coverage",
+    "test:types": "tsc --noEmit --project tsconfig.json",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\""
+  },
+  "keywords": [
+    "server",
+    "express",
+    "typescript",
+    "ojson",
+    "models"
+  ],
+  "author": {
+    "name": "3y3",
+    "email": "3y3@ya.ru",
+    "url": "https://github.com/3y3"
+  },
+  "license": "ISC",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@ojson/models": "file:../models",
+    "@types/express": "^5.0.6",
+    "commander": "^14.0.2",
+    "express": "^5.2.1",
+    "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.5",
+    "@typescript-eslint/eslint-plugin": "^8.50.0",
+    "@typescript-eslint/parser": "^8.50.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.7.4",
+    "ts-patch": "^3.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.3"
+  }
+}
